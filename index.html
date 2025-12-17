@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manual TJMG | Início</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="shortcut icon" type="image/x-icon" href="TJMG.ico">
+
+    <style>
+        /* Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* --- ESTILOS DO CABEÇALHO --- */
+        .site-header {
+            background-color: #2a528a;
+            color: #ffffff;
+            padding: 12px 25px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Configuração da Logo */
+        .header-logo {
+            height: 60px;
+            width: auto;
+            display: block;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Garantir que o link dentro do logo-area não tenha sublinhado no texto */
+        .header-left a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- ESTILOS PARA BUSCA E NAV --- */
+        .search-and-nav-area {
+            display: flex;
+            flex-direction: column; /* Busca em cima, Nav em baixo */
+            align-items: flex-end; /* Alinha os itens à direita */
+            gap: 5px;
+        }
+
+        .search-bar {
+            display: flex;
+        }
+
+        .search-bar input[type="search"] {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            width: 200px;
+            font-size: 0.9rem;
+        }
+
+        .search-bar button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+            transition: background-color 0.2s;
+        }
+
+        .search-bar button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Nav */
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            padding: 0;
+            margin-top: 5px;
+        }
+
+        .main-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+
+        .main-nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* --- Estilos para o Dropdown (Menu Suspenso) --- */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            padding: 12px 15px;
+            cursor: pointer;
+            white-space: nowrap; 
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+        .dropbtn:hover {
+            opacity: 0.8;
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute;
+            background-color: #2a528a; 
+            min-width: 250px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1001;
+            top: 100%; 
+            right: 0; 
+            border-radius: 0 0 4px 4px;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block; 
+            text-align: left;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #1a3b6b;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* --- Estrutura da Página Principal --- */
+        .content-wrapper {
+            flex-grow: 1;
+            padding: 40px 0;
+        }
+        
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-section {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero-section h1 {
+            color: #004085;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* --- ESTILOS DOS CARTÕES DE NAVEGAÇÃO (NOVO) --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: #2a528a;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            color: #004085;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: #777;
+        }
+
+
+        /* --- ESTILOS DO RODAPÉ PADRÃO --- */
+        .site-footer {
+            background-color: #1a3b6b;
+            color: #f0f0f0;
+            padding: 18px 20px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: #f0c64a;
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .footer-column p, .footer-column a {
+            margin: 0 0 5px 0;
+            line-height: 1.6;
+            color: #f0f0f0;
+            text-decoration: none;
+        }
+
+        /* --- ESTILO DO BOTÃO VOLTAR AO TOPO (Fixo) --- */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #2a528a;
+            color: white;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            font-size: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: background-color 0.3s, opacity 0.3s;
+            text-decoration: none;
+            z-index: 999;
+            opacity: 0.8;
+        }
+
+        .back-to-top:hover {
+            background-color: #1a3b6b;
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .header-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .search-and-nav-area {
+                width: 100%;
+                align-items: center;
+                margin-top: 10px;
+                flex-direction: column; 
+                gap: 10px;
+            }
+            .search-bar {
+                width: 100%;
+                justify-content: center;
+            }
+            .search-bar input[type="search"] {
+                width: 70%;
+            }
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .dropdown {
+                width: 100%;
+                text-align: center;
+            }
+            .dropdown-content {
+                position: relative;
+                right: auto;
+                width: 100%;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header class="site-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="index.html" style="text-decoration: none;">
+                    <img src="logo_tjmg_nova.png" alt="Logo TJMG" class="header-logo">
+                </a>
+            </div>
+
+            <div class="search-and-nav-area">
+                <form class="search-bar" action="#" method="get">
+                    <input type="search" placeholder="Buscar no manual..." id="global-search" name="q" />
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html" class="active"><i class="fas fa-home"></i> Início</a></li>
+                        <li><a href="automacao.html"><i class="fas fa-chalkboard-teacher"></i> Automação</a></li>
+                        
+                        <li class="dropdown">
+                            <a href="#" class="dropbtn"><i class="fas fa-chalkboard-teacher"></i> Multiplicadores <i class="fas fa-caret-down"></i></a>
+                            <div class="dropdown-content">
+                                <a href="perfil_secretaria.html">Perfil Secretaria</a>
+                                <a href="perfil_jec.html">Perfil JEC/Turma Recursal</a>
+                                <a href="perfil_gabinete.html">Perfil Gabinete</a>
+                                <a href="perfil_advogado.html">Perfil Advogado</a>
+                            </div>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <main>
+            
+            <section class="hero-section">
+                <h1>Bem-vindo ao Manual NTPJE TJMG</h1>
+                <p>Seu guia rápido para procedimentos, configurações de sistemas e tutoriais de automação do Tribunal de Justiça de Minas Gerais.</p>
+            </section>
+
+            <section class="navigation-section">
+                <h2>Seções Principais</h2>
+                <div class="card-grid">
+                    
+                    <a href="automacao.html" class="card">
+                        <i class="fas fa-robot card-icon"></i>
+                        <h2>Automação Eproc</h2>
+                        <p>Acesse as vídeo aulas e tutoriais completos sobre a utilização das funcionalidades de automação no sistema Eproc.</p>
+                    </a>
+
+                    
+                    
+                    <a href="#" class="card">
+                        <i class="fas fa-users card-icon"></i>
+                        <h2>Guias para Multiplicadores</h2>
+                        <p>Materiais de apoio e procedimentos específicos segmentados por perfil de usuário (Secretaria, Gabinete, JEC, etc.).</p>
+                    </a>
+                    
+                    
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column footer-branding">
+            <h3>TJMG</h3>
+            <p>Equipe NTPJE.</p>
+        </div>
+
+        <div class="footer-column contact-info">
+            <h3>Contato</h3>
+            <p>Central: <a href="tel:+553133397630">(31) 3339-7630</a></p>
+        </div>
+
+        <div class="footer-column address-info">
+            <h3>Endereço</h3>
+            <p>R. Ouro Preto, 1564 - Santo Agostinho, Belo Horizonte, 30170-048</p>
+        </div>
+
+    </div>
+</footer>
+
+<a href="#top" class="back-to-top" title="Voltar ao topo">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+</body>
+</html>
