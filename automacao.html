@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manual | Vídeo Aulas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="shortcut icon" type="image/x-icon" href="TJMG.ico">
+
+    <style>
+        /* Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* --- ESTILOS DO CABEÇALHO --- */
+        .site-header {
+            background-color: #2a528a;
+            color: #ffffff;
+            padding: 12px 25px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Configuração da Logo */
+        .header-logo {
+            height: 60px;
+            width: auto;
+            display: block;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Garantir que o link dentro do logo-area não tenha sublinhado no texto */
+        .header-left a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NOVOS ESTILOS PARA BUSCA E NAV --- */
+        .search-and-nav-area {
+            display: flex;
+            flex-direction: column; /* Busca em cima, Nav em baixo */
+            align-items: flex-end; /* Alinha os itens à direita */
+            gap: 5px;
+        }
+
+        .search-bar {
+            display: flex;
+        }
+
+        .search-bar input[type="search"] {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            width: 200px;
+            font-size: 0.9rem;
+        }
+
+        .search-bar button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+            transition: background-color 0.2s;
+        }
+
+        .search-bar button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Nav */
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            padding: 0;
+            margin-top: 5px;
+        }
+
+        .main-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+
+        .main-nav a:hover {
+            opacity: 0.8;
+        }
+        
+        /* --- Estilos para o Dropdown (Menu Suspenso) - NOVO CSS --- */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropbtn {
+            padding: 12px 15px;
+            cursor: pointer;
+            white-space: nowrap; 
+            /* Herda cores do main-nav a */
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+        /* Efeito hover para o botão principal */
+        .dropbtn:hover {
+            opacity: 0.8;
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute;
+            background-color: #2a528a; 
+            min-width: 250px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1001; /* Garante que fique acima de tudo */
+            top: 100%; 
+            right: 0; 
+            border-radius: 0 0 4px 4px;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block; 
+            text-align: left;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #1a3b6b;
+        }
+
+        /* Mostra o menu suspenso ao passar o mouse */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        /* ------------------------------------------- */
+
+
+        /* --- Estrutura da Página (Layout sem Sidebar) --- */
+        .page-layout {
+            display: flex;
+            gap: 30px;
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        /* --- Área de Conteúdo Principal --- */
+        .main-content {
+            flex: 1;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            width: 100%; /* Garante que ocupe todo o espaço já que a sidebar foi removida */
+        }
+        .main-content h1, .main-content h2 {
+            color: #004085;
+        }
+        .main-content h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .main-content h2 {
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        /* --- ESTILOS ESPECÍFICOS PARA VÍDEO AULAS --- */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .video-item {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        .video-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-item h3 {
+            color: #2a528a;
+            padding: 15px;
+            font-size: 1.15rem;
+            margin: 0;
+        }
+
+        .video-item-content {
+            padding: 0 15px 15px 15px;
+        }
+
+        .video-item p {
+            font-size: 0.95rem;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Torna o player de vídeo responsivo */
+        .video-player-area video {
+            width: 100%;
+            height: auto;
+            display: block;
+            background-color: #000;
+        }
+
+        /* --- ESTILOS DO RODAPÉ PADRÃO --- */
+        .site-footer {
+            background-color: #1a3b6b;
+            color: #f0f0f0;
+            padding: 18px 20px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: #f0c64a;
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .footer-column p, .footer-column a {
+            margin: 0 0 5px 0;
+            line-height: 1.6;
+            color: #f0f0f0;
+            text-decoration: none;
+        }
+
+        /* --- ESTILO DO BOTÃO VOLTAR AO TOPO (Fixo) --- */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #2a528a;
+            color: white;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            font-size: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: background-color 0.3s, opacity 0.3s;
+            text-decoration: none;
+            z-index: 999;
+            opacity: 0.8;
+        }
+
+        .back-to-top:hover {
+            background-color: #1a3b6b;
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .page-layout {
+                flex-direction: column;
+            }
+            .sidebar {
+                display: none; /* Oculta a sidebar no mobile, já que não foi usada aqui */
+            }
+            .main-content {
+                width: 100%;
+            }
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            /* Responsividade do cabeçalho */
+            .header-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .search-and-nav-area {
+                width: 100%;
+                align-items: center;
+                margin-top: 10px;
+                flex-direction: column; 
+                gap: 10px;
+            }
+            .search-bar {
+                width: 100%;
+                justify-content: center;
+            }
+            .search-bar input[type="search"] {
+                width: 70%;
+            }
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            /* Dropdown no Mobile */
+            .dropdown {
+                width: 100%;
+                text-align: center;
+            }
+            .dropdown-content {
+                position: relative;
+                right: auto;
+                width: 100%;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header class="site-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="index.html" style="text-decoration: none;">
+                    <img src="logo_tjmg_nova.png" alt="Logo TJMG" class="header-logo">
+                </a>
+            </div>
+
+            <div class="search-and-nav-area">
+                <form class="search-bar" action="#" method="get">
+                    <input type="search" placeholder="Buscar no manual..." id="global-search" name="q" />
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+                        <li><a href="automacao.html" class="active"><i class="fas fa-chalkboard-teacher"></i> Automação</a></li>
+                        
+                        <li class="dropdown">
+                            <a href="#" class="dropbtn"><i class="fas fa-chalkboard-teacher"></i> Multiplicadores <i class="fas fa-caret-down"></i></a>
+                            <div class="dropdown-content">
+                                <a href="perfil_secretaria.html">Perfil Secretaria</a>
+                                <a href="perfil_jec.html">Perfil JEC/Turma Recursal</a>
+                                <a href="perfil_gabinete.html">Perfil Gabinete</a>
+                                <a href="perfil_advogado.html">Perfil Advogado</a>
+                            </div>
+                        </li>
+                        
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-layout">
+
+        <main class="main-content">
+
+            <h1>Automação Eproc</h1>
+
+            <div class="section">
+                <h2>Tutoriais</h2>
+
+                <p>Confira os vídeos abaixo para aprender a utilizar as funcionalidades de automação dentro do Eproc.</p>
+
+                <div class="video-grid">
+
+                    <div class="video-item">
+                        <div class="video-player-area">
+                            <video controls style="width: 100%; height: auto; display: block;">
+                                <source src="Un01-Elisa - Aula 01.mp4" type="video/mp4">
+                                Seu navegador não suporta a tag de vídeo.
+                            </video>
+                        </div>
+                        <div class="video-item-content">
+                            <h3>Elisa - Aula 01</h3>
+                            
+                        </div>
+                    </div>
+
+                    <div class="video-item">
+                        <div class="video-player-area">
+                            <video controls style="width: 100%; height: auto; display: block;">
+                                <source src="Un01-Elisa - Aula 02.mp4" type="video/mp4">
+                                Seu navegador não suporta a tag de vídeo.
+                            </video>
+                        </div>
+                        <div class="video-item-content">
+                            <h3>Elisa - Aula 02</h3>
+                            
+                        </div>
+                    </div>
+
+                    <div class="video-item">
+                        <div class="video-player-area">
+                            <video controls style="width: 100%; height: auto; display: block;">
+                                <source src="Un03-Elisa - Aula 03.mp4" type="video/mp4">
+                                Seu navegador não suporta a tag de vídeo.
+                            </video>
+                        </div>
+                        <div class="video-item-content">
+                            <h3>Elisa - Aula 03</h3>
+                            
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column footer-branding">
+            <h3>TJMG</h3>
+            <p>Equipe NTPJE.</p>
+        </div>
+
+        <div class="footer-column contact-info">
+            <h3>Contato</h3>
+            <p>Central: <a href="tel:+553133397630">(31) 3339-7630</a></p>
+        </div>
+
+        <div class="footer-column address-info">
+            <h3>Endereço</h3>
+            <p>R. Ouro Preto, 1564 - Santo Agostinho, Belo Horizonte, 30170-048</p>
+        </div>
+
+    </div>
+</footer>
+
+<a href="#top" class="back-to-top" title="Voltar ao topo">
+    <i class="fas fa-arrow-up"></i>
+</a>
+
+</body>
+</html>
